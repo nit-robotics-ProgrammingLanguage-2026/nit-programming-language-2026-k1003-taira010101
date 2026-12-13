@@ -33,11 +33,12 @@ Student data[18] = {
     int a, b;
     if (scanf("%d %d", &a, &b) != 2) return 0;
 
-    int max = -1;
-    int maxno = 0;
-    for (int i = a; i < b; i++)
+    if (a < 0 || b >= 18 || a > b) return 0;
+    int max = data[a].e;
+    int maxno = a;
+    for (int i = a + 1; i <= b; i++)
     {
-        if (data[i].e >= max)
+        if (data[i].e > max)
         {
             max = data[i].e;
             maxno = i;
